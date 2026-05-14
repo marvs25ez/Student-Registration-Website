@@ -1,57 +1,437 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-
-
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Student Registration</title>
-      <style>
-        /* Set the background color for the entire page */
-body {
-    background: linear-gradient(135deg, #008080, #FF69B4);
-}
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
 
+      html, body {
+        width: 100%;
+        height: 100%;
+      }
 
-          h1{
-          font-size:100px
+      body {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        padding: 20px;
+        overflow-x: hidden;
+      }
+
+      .container {
+        text-align: center;
+        max-width: 900px;
+        width: 100%;
+      }
+
+      .logo-section {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+        margin-bottom: 40px;
+      }
+
+      img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        max-height: 150px;
+      }
+
+      h1 {
+        font-size: clamp(28px, 8vw, 56px);
+        color: white;
+        margin-bottom: 20px;
+        font-weight: 700;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      h2 {
+        font-size: clamp(18px, 5vw, 32px);
+        color: #f0f0f0;
+        margin-bottom: 30px;
+        font-weight: 600;
+      }
+
+      .button-group {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .crud-section {
+        margin-top: 50px;
+        padding: 30px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 15px;
+        backdrop-filter: blur(10px);
+      }
+
+      .crud-title {
+        font-size: clamp(20px, 5vw, 28px);
+        color: white;
+        margin-bottom: 20px;
+        font-weight: 700;
+      }
+
+      .crud-buttons {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 15px;
+        justify-items: center;
+      }
+
+      .crud-btn {
+        display: inline-block;
+        padding: clamp(10px, 2vw, 14px) clamp(20px, 3vw, 30px);
+        background: white;
+        color: #667eea;
+        text-decoration: none;
+        border-radius: 8px;
+        font-size: clamp(12px, 2vw, 16px);
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        border: 2px solid white;
+        min-width: 160px;
+        text-align: center;
+        cursor: pointer;
+      }
+
+      .crud-btn:hover {
+        background: #667eea;
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      .crud-btn.create { background: #4CAF50; color: white; border-color: #4CAF50; }
+      .crud-btn.create:hover { background: #45a049; }
+
+      .crud-btn.read { background: #2196F3; color: white; border-color: #2196F3; }
+      .crud-btn.read:hover { background: #0b7dda; }
+
+      .crud-btn.update { background: #FF9800; color: white; border-color: #FF9800; }
+      .crud-btn.update:hover { background: #e68900; }
+
+      .crud-btn.delete { background: #f44336; color: white; border-color: #f44336; }
+      .crud-btn.delete:hover { background: #da190b; }
+
+      a {
+        display: inline-block;
+        padding: clamp(12px, 3vw, 18px) clamp(24px, 5vw, 40px);
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        font-size: clamp(14px, 3vw, 20px);
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        border: 2px solid white;
+        min-width: 200px;
+      }
+
+      a:hover {
+        background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      @media (max-width: 600px) {
+        body {
+          padding: 15px;
         }
-        h1{
-        color: darkblue
+
+        img {
+          max-height: 120px;
         }
-       h2{
-          font-size:50px
+
+        a {
+          width: 100%;
+          min-width: auto;
         }
-          h2{
-          color: black
-          }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="logo-section">
+        <img src="/static/vitalogo.png" alt="logo" />
+        <img src="/static/image.png" alt="Students" />
+        <img src="/static/student.png" alt="Students" />
+        <img src="/static/registration.png" alt="registration" />
+      </div>
+
+      <h1>Welcome to Student Registration</h1>
+      <h2>Manage your student registrations efficiently</h2>
+
+      <div class="button-group">
+        <a href="/register">Register Student</a>
+        <a href="/students">View Registered Students</a>
+        <button class="crud-btn create" onclick="showCreateModal()">Create Student</button>
+        <button class="crud-btn read" onclick="showReadModal()">Read Student</button>
+        <button class="crud-btn update" onclick="showUpdateModal()">Update Student</button>
+        <button class="crud-btn delete" onclick="showDeleteModal()">Delete Student</button>
+      </div>
+
+      <!-- CREATE Modal -->
+      <div id="createModal" class="modal" style="display: none;">
+        <div class="modal-content">
+          <h2>Create New Student</h2>
+          <input type="text" id="createName" placeholder="Full Name" />
+          <input type="email" id="createEmail" placeholder="Email" />
+          <input type="text" id="createInstitute" placeholder="Institute" />
+          <input type="text" id="createCourse" placeholder="Course" />
+          <button onclick="createStudent()">Submit</button>
+          <button onclick="closeCreateModal()">Cancel</button>
+        </div>
+      </div>
+
+      <!-- READ Modal -->
+      <div id="readModal" class="modal" style="display: none;">
+        <div class="modal-content">
+          <h2>Get Student by ID</h2>
+          <input type="number" id="readId" placeholder="Enter Student ID" />
+          <button onclick="readStudent()">Get Student</button>
+          <div id="readResult"></div>
+          <button onclick="closeReadModal()">Close</button>
+        </div>
+      </div>
+
+      <!-- UPDATE Modal -->
+      <div id="updateModal" class="modal" style="display: none;">
+        <div class="modal-content">
+          <h2>Update Student</h2>
+          <input type="number" id="updateId" placeholder="Student ID" />
+          <input type="text" id="updateName" placeholder="Full Name" />
+          <input type="email" id="updateEmail" placeholder="Email" />
+          <input type="text" id="updateInstitute" placeholder="Institute" />
+          <input type="text" id="updateCourse" placeholder="Course" />
+          <button onclick="updateStudent()">Update</button>
+          <button onclick="closeUpdateModal()">Cancel</button>
+        </div>
+      </div>
+
+      <!-- DELETE Modal -->
+      <div id="deleteModal" class="modal" style="display: none;">
+        <div class="modal-content">
+          <h2>Delete Student</h2>
+          <input type="number" id="deleteId" placeholder="Enter Student ID" />
+          <button onclick="deleteStudent()">Delete</button>
+          <div id="deleteResult"></div>
+          <button onclick="closeDeleteModal()">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <style>
+      .modal {
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.6);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .modal-content {
+        background-color: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        max-width: 500px;
+        width: 90%;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .modal-content h2 {
+        color: #667eea;
+        margin-bottom: 10px;
+      }
+
+      .modal-content input {
+        padding: 12px;
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        font-size: 14px;
+        font-family: inherit;
+      }
+
+      .modal-content input:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 10px rgba(102, 126, 234, 0.3);
+      }
+
+      .modal-content button {
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-family: inherit;
+      }
+
+      .modal-content button:first-of-type {
+        background: #667eea;
+        color: white;
+      }
+
+      .modal-content button:first-of-type:hover {
+        background: #764ba2;
+      }
+
+      .modal-content button:last-of-type {
+        background: #ddd;
+        color: #333;
+      }
+
+      .modal-content button:last-of-type:hover {
+        background: #bbb;
+      }
+
+      #readResult, #deleteResult {
+        padding: 15px;
+        background: #f0f0f0;
+        border-radius: 8px;
+        min-height: 50px;
+        display: none;
+        margin: 10px 0;
+      }
     </style>
 
-</head>
-<body>
-<!--<font style="TimesNewRoman" size="4" color="purple">-->
-    <img src="/static/vitalogo.jpg" alt="logo" width="250" height="200" >
-    <img src="/static/image1.jpg" alt="Students" width="300" height="200" >
-    <img src="/static/student.jpg" alt="Students" width="600" height="200" >
-    <img src="/static/registration.jpg" alt="registration" width="340" height="200" >
+    <script>
+      // CREATE Modal
+      function showCreateModal() { document.getElementById('createModal').style.display = 'flex'; }
+      function closeCreateModal() { document.getElementById('createModal').style.display = 'none'; }
 
-    <h1 align ="center"><i>Welcome to Student Registration</i></h1>
+      function createStudent() {
+        const name = document.getElementById('createName').value;
+        const email = document.getElementById('createEmail').value;
+        const institute = document.getElementById('createInstitute').value;
+        const course = document.getElementById('createCourse').value;
 
+        if (!name || !email || !institute || !course) {
+          alert('Please fill all fields');
+          return;
+        }
 
-    <h2>click on register</h2>
-    <h4></h4>
-    <h6></h6>
-    <p></p>
-    <a href="/register">Register</a> <!-- Link to the registration form -->
-    <br>
-    <a href="/students">View Registered Students</a> <!-- Link to view registered students -->
-    <br>
-    <br>
-    <br>
+        fetch('/api/students', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, institute, course })
+        })
+        .then(res => res.json())
+        .then(data => {
+          alert('Student created successfully! ID: ' + data.id);
+          closeCreateModal();
+        })
+        .catch(err => alert('Error: ' + err));
+      }
 
-    <br>
-    <br>
-    <br>
-<!--</font>-->
-</body>
+      // READ Modal
+      function showReadModal() { document.getElementById('readModal').style.display = 'flex'; }
+      function closeReadModal() { document.getElementById('readModal').style.display = 'none'; }
+
+      function readStudent() {
+        const id = document.getElementById('readId').value;
+        if (!id) { alert('Please enter Student ID'); return; }
+
+        fetch(`/api/students/${id}`)
+        .then(res => res.json())
+        .then(data => {
+          const resultDiv = document.getElementById('readResult');
+          if (data.error) {
+            resultDiv.innerHTML = `<strong>Error:</strong> ${data.error}`;
+          } else {
+            resultDiv.innerHTML = `<strong>ID:</strong> ${data.id}<br><strong>Name:</strong> ${data.name}<br><strong>Email:</strong> ${data.email}`;
+          }
+          resultDiv.style.display = 'block';
+        })
+        .catch(err => alert('Error: ' + err));
+      }
+
+      // UPDATE Modal
+      function showUpdateModal() { document.getElementById('updateModal').style.display = 'flex'; }
+      function closeUpdateModal() { document.getElementById('updateModal').style.display = 'none'; }
+
+      function updateStudent() {
+        const id = document.getElementById('updateId').value;
+        const name = document.getElementById('updateName').value;
+        const email = document.getElementById('updateEmail').value;
+        const institute = document.getElementById('updateInstitute').value;
+        const course = document.getElementById('updateCourse').value;
+
+        if (!id) { alert('Please enter Student ID'); return; }
+
+        fetch(`/api/students/${id}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, institute, course })
+        })
+        .then(res => res.json())
+        .then(data => {
+          alert(data.message || 'Student updated successfully');
+          closeUpdateModal();
+        })
+        .catch(err => alert('Error: ' + err));
+      }
+
+      // DELETE Modal
+      function showDeleteModal() { document.getElementById('deleteModal').style.display = 'flex'; }
+      function closeDeleteModal() { document.getElementById('deleteModal').style.display = 'none'; }
+
+      function deleteStudent() {
+        const id = document.getElementById('deleteId').value;
+        if (!id) { alert('Please enter Student ID'); return; }
+
+        if (confirm('Are you sure you want to delete this student?')) {
+          fetch(`/api/students/${id}`, { method: 'DELETE' })
+          .then(res => res.json())
+          .then(data => {
+            const resultDiv = document.getElementById('deleteResult');
+            resultDiv.innerHTML = `<strong>${data.message || data.error}</strong>`;
+            resultDiv.style.display = 'block';
+          })
+          .catch(err => alert('Error: ' + err));
+        }
+      }
+
+      // Close modals when clicking outside
+      window.onclick = function(event) {
+        const createModal = document.getElementById('createModal');
+        const readModal = document.getElementById('readModal');
+        const updateModal = document.getElementById('updateModal');
+        const deleteModal = document.getElementById('deleteModal');
+
+        if (event.target == createModal) createModal.style.display = 'none';
+        if (event.target == readModal) readModal.style.display = 'none';
+        if (event.target == updateModal) updateModal.style.display = 'none';
+        if (event.target == deleteModal) deleteModal.style.display = 'none';
+      }
+    </script>
+  </body>
 </html>
